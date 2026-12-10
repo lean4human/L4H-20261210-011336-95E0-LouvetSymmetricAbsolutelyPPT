@@ -24,6 +24,30 @@
           "value": "该阈值给出了一个充分的谱判据，可保证任意保持对称性的酉变换后，每个二划分的偏转置均为半正定。该判据适用于任意粒子数和局部维数。"
         }
       },
+      "review": {
+        "boundary_cases": "Both parameter endpoints are admitted. Coinciding eigenvalues at p=1 preserve multiplicities. Empty and full site subsets yield positive matrices by positivity and transposition.",
+        "correspondence": {
+          "conclusion": "The final predicate requires every symmetry-preserving unitary conjugate to have a positive semidefinite partial transpose across every site bipartition.",
+          "correspondence": "The multiplicities sum to d^N, the nonzero roots sum to one, natural division implements the floor, and the unitary and site predicates preserve the quantifiers of the source statement.",
+          "definitions": "The ambient product basis is indexed by Fin N → Fin d. Permutation-invariant columns, unitary preservation, sitewise transposition and full-space positive semidefiniteness represent the definitions on pages 1–2 and 6.",
+          "hypotheses": "The target imposes N,d at least two, real p in the closed interval, positive semidefiniteness, symmetric support and the characteristic polynomial with the complete eigenvalue multiset.",
+          "reviewer": "site-review-68G75orb1LqHlPRjdTUJ30PobfPWMMb98w2iHBjjfZY",
+          "scope": "The scope is the sufficient implication of Conjecture 1. The additional sharpness and exact minimum eigenvalue questions are independently recorded in the problem archive. The qubit equivalence belongs to the paper authors.",
+          "source_statement": "Conjecture 1, Section II, PDF and printed page 3, specifies a sufficient condition for symmetric N-qudit states, prescribing D, the spectrum and pmin. Sections I and Appendix A supply the conventions."
+        },
+        "dependencies": "The frozen target imports Mathlib alone and expresses the required finite matrix operations and arithmetic directly. The separate Solution file invokes the registered TrureTuring theorem with its pinned commit under repository CI.",
+        "domains": "N and d are natural numbers at least two, p is real, and ρ is a complex finite matrix on the full N-site product basis.",
+        "evidence": {
+          "audit_sha256": "369e7116617bf74a5c34fca5d5da54f3a3b49fedcb269edc715139e558f284d2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "310b86e08f9bbb20ef8fa8376f825a6e7dcbe939be4b87fc8943530a5772ba98"
+        },
+        "nonvacuity": "For each allowed N,d and p an example is the mixture of the normalized symmetric projector with a symmetric pure state, realizing the specified eigenvalues.",
+        "preparer": "site-publication-84ffc266c4c61ed9b3de133901785efc18b095f2",
+        "reviewer": "site-review-68G75orb1LqHlPRjdTUJ30PobfPWMMb98w2iHBjjfZY",
+        "source_sha256": "9a3d62a87d718f3c9e475acc59b579c84f747979c4ca83df08e60139b26c1021",
+        "target_digest": "65d3ac86df0e34fdb3ce0b039aa9512f7258b3ee82757229f1c9e95307e9e08e"
+      },
       "source": {
         "authors": [
           "Jonathan Louvet",
@@ -37,7 +61,7 @@
         "revision": "84ffc266c4c61ed9b3de133901785efc18b095f2",
         "sha256": "9a3d62a87d718f3c9e475acc59b579c84f747979c4ca83df08e60139b26c1021"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "65d3ac86df0e34fdb3ce0b039aa9512f7258b3ee82757229f1c9e95307e9e08e"
     }
   }
