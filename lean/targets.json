@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-011336-95E0-LouvetSymmetricAbsolutelyPPT",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 2$ and $d\\ge 2$, and set\n\n$$\nD=\\binom{N+d-1}{d-1},\n\\qquad\np_{\\min}=\\frac{1}{1+2\\left[D\\binom{N}{\\lfloor N/2\\rfloor}\\right]^{-1}}.\n$$\n\nFor every $p\\in[p_{\\min},1]$, every symmetric $N$-qudit state $\\rho$ with $D$ nonzero eigenvalues given by the following list, counted with multiplicity, is symmetric absolutely PPT (SAPPT).\n\n$$\n\\left(1-\\frac{(D-1)p}{D},\\ \\underbrace{\\frac{p}{D},\\ldots,\\frac{p}{D}}_{D-1}\\right).\n$$",
+          "title": "Louvet–Serrano-Ensástiga–Bastin–Martin Conjecture 1 on symmetric absolutely PPT spectra",
+          "value": "The threshold gives a sufficient spectral criterion for positive partial transpose across all cuts after any symmetry-preserving unitary. It applies to arbitrary numbers of sites and local dimensions."
+        },
+        "zh": {
+          "statement": "设 $N\\ge 2$、$d\\ge 2$，令\n\n$$\nD=\\binom{N+d-1}{d-1},\n\\qquad\np_{\\min}=\\frac{1}{1+2\\left[D\\binom{N}{\\lfloor N/2\\rfloor}\\right]^{-1}}.\n$$\n\n对任意 $p\\in[p_{\\min},1]$，若对称 $N$ 多能级量子态 $\\rho$ 的 $D$ 个非零特征值（按重数计）如下，则该态为对称绝对正偏转置态（SAPPT）。\n\n$$\n\\left(1-\\frac{(D-1)p}{D},\\ \\underbrace{\\frac{p}{D},\\ldots,\\frac{p}{D}}_{D-1}\\right).\n$$",
+          "title": "Louvet、Serrano-Ensástiga、Bastin 与 Martin 猜想 1：对称绝对正偏转置态的谱",
+          "value": "该阈值给出了一个充分的谱判据，可保证任意保持对称性的酉变换后，每个二划分的偏转置均为半正定。该判据适用于任意粒子数和局部维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonathan Louvet",
+          "Eduardo Serrano-Ensástiga",
+          "Thierry Bastin",
+          "John Martin"
+        ],
+        "locator": "Section II, Conjecture 1, page 3 (printed and PDF), in the right column after Theorem 1.",
+        "path": "README.md",
+        "prior_credit": "Theorem 1 of the paper proves the if-and-only-if criterion for qubits. Conjecture 1 states the sufficient direction for qudits. The fixed TrureTuring declaration LouvetSymmetricAbsolutelyPPT.result proves this direction for every N ≥ 2 and d ≥ 2.",
+        "revision": "84ffc266c4c61ed9b3de133901785efc18b095f2",
+        "sha256": "9a3d62a87d718f3c9e475acc59b579c84f747979c4ca83df08e60139b26c1021"
+      },
+      "state": "preparing",
+      "target_digest": "65d3ac86df0e34fdb3ce0b039aa9512f7258b3ee82757229f1c9e95307e9e08e"
+    }
+  }
 }
