@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first admissible site and local dimension values N=2 and d=2 are included. For odd N the integer division in the threshold rounds down.",
+      "clause": "domain",
+      "conclusion": "The target ranges uniformly over arbitrary N and d satisfying these bounds and arbitrary admissible density matrices.",
+      "definitions": "The ambient indices are functions from Fin N to Fin d, the product basis of N local complex d-dimensional spaces.",
+      "dependencies": "Natural numbers, finite indices, complex matrices and real arithmetic are provided by Mathlib. The domain has no extra existential assumptions.",
+      "hypotheses": "The two lower bounds express the nontrivial qudit system and the availability of a genuine site bipartition.",
+      "nonvacuity": "For each admissible pair the normalized projector onto the symmetric subspace supplies an admissible state at p=1.",
+      "quantifiers": "The universal variables N and d are natural numbers with lower bounds of two, and the real parameter p is universally quantified within the stated interval.",
+      "scope_and_credit": "The original conjecture concerns N-qudit states. The paper proves the qubit instance separately in Theorem 1 on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive, the threshold lies strictly between zero and one, and the closed interval admits both endpoints.",
+      "clause": "dimension-threshold",
+      "conclusion": "The real threshold in lines 44–45 is exactly the denominator-one-plus-twice-the-inverse expression stated on paper page 3.",
+      "definitions": "Nat.choose gives the dimension binomial coefficient and central binomial coefficient. Nat.div by two implements the floor of N/2.",
+      "dependencies": "The implementation uses only the Mathlib binomial coefficient, real casts and inverse, with the natural floor implemented by division.",
+      "hypotheses": "For N,d at least two the two binomial coefficients are positive, so the real inverse in pmin has its ordinary reciprocal meaning.",
+      "nonvacuity": "In particular N=d=2 gives D=3 and pmin=3/4, so the interval contains actual admissible real values.",
+      "quantifiers": "The definitions are used for each pair N,d in the domain of the universally quantified frozen proposition.",
+      "scope_and_credit": "The original authors supply the dimension and spectral threshold in Conjecture 1, which the frozen definitions directly express.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=pmin the inequality is inclusive. At p=1 the two displayed eigenvalue expressions coincide and their multiplicities sum to D.",
+      "clause": "spectrum-and-sufficiency",
+      "conclusion": "The arrow to LouvetSAPPT.IsSAPPT expresses the sufficient implication in Conjecture 1 for the entire prescribed spectrum family.",
+      "definitions": "The characteristic polynomial has factors for the single large eigenvalue, D-1 copies of p/D, and d^N-D zero eigenvalues.",
+      "dependencies": "PosSemidef gives Hermiticity and the spectral description, and Matrix.charpoly encodes all algebraic multiplicities on the ambient product space.",
+      "hypotheses": "The matrix is positive semidefinite and symmetric, and its entire characteristic polynomial agrees with the listed roots with multiplicity.",
+      "nonvacuity": "A symmetric unit vector and the normalized symmetric projector yield states of the specified spectrum via their convex mixture at every permitted p.",
+      "quantifiers": "For every real p in the closed interval and every complex matrix on the full tensor basis, the displayed assumptions imply SAPPT.",
+      "scope_and_credit": "The original page 3 conjecture asserts sufficiency for qudits. The preceding Theorem 1 supplies the qubit equivalence. Upstream result addresses this sufficient direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since pmin is strictly positive and p is at most one, all D listed roots are positive even at p=1. D does not exceed d^N.",
+      "clause": "density-and-symmetry",
+      "conclusion": "The roots of the prescribed polynomial sum to one, and its last factor supplies exactly the zero roots outside the D-dimensional symmetric subspace.",
+      "definitions": "Permuting all sites in each product-basis vector index leaves its coefficient unchanged. The column condition places the matrix image in that symmetric subspace.",
+      "dependencies": "Mathlib finite complex matrices and natural permutations give the coefficientwise symmetry and characteristic polynomial definitions.",
+      "hypotheses": "PosSemidef is Hermitian positivity. Together with support and the characteristic polynomial at lines 51–57, it implies the trace-one density condition.",
+      "nonvacuity": "The normalized orthogonal projector onto the symmetric subspace is positive semidefinite, trace one and has the required columns and polynomial at p=1.",
+      "quantifiers": "The matrix quantifier in the target runs over all matrices with the prescribed positive semidefinite and symmetric-column properties.",
+      "scope_and_credit": "Section I of the paper constrains symmetric states by independent left and right permutations. Hermitian matrices with symmetric image satisfy both constraints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty S gives the original conjugated positive matrix and full S gives its ordinary transpose, which is also positive. Complementary proper subsets encode the same cut.",
+      "clause": "sappt-all-unitaries-and-cuts",
+      "conclusion": "Every resulting partial transpose is positive semidefinite on the entire product basis, matching the all-bipartition PPT convention of the paper.",
+      "definitions": "The conjugation U * ρ * Uᴴ is ordinary unitary evolution. The two piecewise indices exchange exactly the row and column entries on S, implementing partial transpose.",
+      "dependencies": "Matrix.unitaryGroup, conjugate transpose, Finset.piecewise and Matrix.PosSemidef are Mathlib operations on the full product-basis index type.",
+      "hypotheses": "Unitary group membership and preservation of symmetric vectors are the stated restrictions on the evolution. The initial density assumptions are provided by the outer target.",
+      "nonvacuity": "Identity evolution is always available, and all unitary actions on the symmetric subspace admit full-space unitary extensions. A scalar phase cancels in conjugation, covering paper SU(D).",
+      "quantifiers": "IsSAPPT quantifies over every full-space unitary preserving the symmetric subspace and IsFullyPPT quantifies over every finite subset of sites.",
+      "scope_and_credit": "Section I pages 1–2, Appendix A Table II page 6 and note [24] page 9 establish the paper convention. It requires positivity on all cuts in the full space.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "310b86e08f9bbb20ef8fa8376f825a6e7dcbe939be4b87fc8943530a5772ba98",
+  "repository": "lean4human/L4H-20261210-011336-95E0-LouvetSymmetricAbsolutelyPPT",
+  "reviewer_operation": "site-review-68G75orb1LqHlPRjdTUJ30PobfPWMMb98w2iHBjjfZY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete frozen English statement and assumptions, the published Chinese translation, and the Lean target to arXiv:2411.16461v2 Conjecture 1 on page 3, the PPT and symmetry conventions on pages 1–2, Table II on page 6 and note [24] on page 9. The five clauses account for the dimension domain, threshold, exact full spectrum, density-state and symmetry conditions, and universal PPT conclusion. Theorem 1 establishes the qubit equivalence, while Conjecture 1 asks for the qudit sufficient implication. The independent exact eigenvalue and sharpness questions have their own coordinates.",
+  "source_digest": "9a3d62a87d718f3c9e475acc59b579c84f747979c4ca83df08e60139b26c1021",
+  "target_id": "proposition"
+}
