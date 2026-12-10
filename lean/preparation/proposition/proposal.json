@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 2$ and $d\\ge 2$, and set",
+      "id": "domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ N d : ℕ, 2 ≤ N → 2 ≤ d → ∀ p : ℝ, LouvetSAPPT.pmin N d ≤ p → p ≤ 1 →\n    ∀ ρ : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD=\\binom{N+d-1}{d-1},\n\\qquad\np_{\\min}=\\frac{1}{1+2\\left[D\\binom{N}{\\lfloor N/2\\rfloor}\\right]^{-1}}.\n$$",
+      "id": "dimension-threshold",
+      "lean_fragment": "/-- The dimension of the symmetric subspace of N qudits of local dimension d. -/\ndef LouvetSAPPT.D (N d : ℕ) : ℕ := (N + d - 1).choose (d - 1)\n\n/-- The threshold in Conjecture 1. -/\nnoncomputable def LouvetSAPPT.pmin (N d : ℕ) : ℝ :=\n  1 / (1 + 2 * ((LouvetSAPPT.D N d : ℝ) * (N.choose (N / 2) : ℝ))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $p\\in[p_{\\min},1]$, every symmetric $N$-qudit state $\\rho$ with $D$ nonzero eigenvalues given by the following list, counted with multiplicity, is symmetric absolutely PPT (SAPPT).\n\n$$\n\\left(1-\\frac{(D-1)p}{D},\\ \\underbrace{\\frac{p}{D},\\ldots,\\frac{p}{D}}_{D-1}\\right).\n$$",
+      "id": "spectrum-and-sufficiency",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ N d : ℕ, 2 ≤ N → 2 ≤ d → ∀ p : ℝ, LouvetSAPPT.pmin N d ≤ p → p ≤ 1 →\n    ∀ ρ : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ,\n      ρ.PosSemidef → LouvetSAPPT.IsSymmetricOperator ρ →\n      ρ.charpoly =\n        (Polynomial.X - Polynomial.C (((1 - ((LouvetSAPPT.D N d : ℝ) - 1) * p /\n          LouvetSAPPT.D N d) : ℝ) : ℂ)) *\n          (Polynomial.X - Polynomial.C (((p / LouvetSAPPT.D N d) : ℝ) : ℂ)) ^\n            (LouvetSAPPT.D N d - 1) *\n          Polynomial.X ^ (d ^ N - LouvetSAPPT.D N d) →\n      LouvetSAPPT.IsSAPPT ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A symmetric $N$-qudit state is a positive semidefinite operator of trace one supported on $\\operatorname{Sym}^N(\\mathbb{C}^d)$, the subspace of $(\\mathbb{C}^d)^{\\otimes N}$ fixed by all permutations of the tensor factors. The other $d^N-D$ eigenvalues of its full-space matrix are zero.",
+      "id": "density-and-symmetry",
+      "lean_fragment": "/-- A vector invariant under all permutations of tensor sites. -/\ndef LouvetSAPPT.IsSymmetricVector {N d : ℕ} (v : (Fin N → Fin d) → ℂ) : Prop :=\n  ∀ σ : Equiv.Perm (Fin N), ∀ x, v (x ∘ σ) = v x\n\n/-- A matrix whose columns lie in the symmetric subspace. -/\ndef LouvetSAPPT.IsSymmetricOperator {N d : ℕ}\n    (ρ : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ) : Prop :=\n  ∀ y, LouvetSAPPT.IsSymmetricVector (fun x => ρ x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state is SAPPT if $(U\\rho U^\\dagger)^{T_A}\\succeq 0$ for every unitary $U$ preserving the symmetric subspace and every bipartition $A\\mid A^c$ of the sites. Here $T_A$ transposes the tensor factors in $A$ in the product basis, and $\\succeq 0$ denotes positive semidefiniteness on the full tensor product.",
+      "id": "sappt-all-unitaries-and-cuts",
+      "lean_fragment": "/-- A unitary preserving the symmetric subspace. -/\ndef LouvetSAPPT.IsSymmetricUnitary {N d : ℕ}\n    (U : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ) : Prop :=\n  U ∈ Matrix.unitaryGroup (Fin N → Fin d) ℂ ∧\n    ∀ v, LouvetSAPPT.IsSymmetricVector v → LouvetSAPPT.IsSymmetricVector (U *ᵥ v)\n\n/-- Partial transpose on the tensor sites in S. -/\ndef LouvetSAPPT.partialTransposeOn {N d : ℕ} (S : Finset (Fin N))\n    (ρ : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ) :\n    Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ :=\n  fun x y => ρ (S.piecewise y x) (S.piecewise x y)\n\n/-- Positive partial transpose across every bipartition. -/\ndef LouvetSAPPT.IsFullyPPT {N d : ℕ}\n    (ρ : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ) : Prop :=\n  ∀ S : Finset (Fin N), (LouvetSAPPT.partialTransposeOn S ρ).PosSemidef\n\n/-- Positive partial transpose across every bipartition after each symmetry-preserving unitary. -/\ndef LouvetSAPPT.IsSAPPT {N d : ℕ}\n    (ρ : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ) : Prop :=\n  ∀ U, LouvetSAPPT.IsSymmetricUnitary U → LouvetSAPPT.IsFullyPPT (U * ρ * Uᴴ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-84ffc266c4c61ed9b3de133901785efc18b095f2",
+  "reading": {
+    "en": {
+      "contribution": "The fixed proposition formalizes the exact threshold, multiplicities and PPT condition on every site cut. The recorded TrureTuring theorem provides the full sufficient implication with these hypotheses.",
+      "credit": "Jonathan Louvet, Eduardo Serrano-Ensástiga, Thierry Bastin and John Martin formulate Conjecture 1 in arXiv:2411.16461v2, Section II, page 3. They prove the qubit equivalence in Theorem 1. The fixed TrureTuring declaration is the registered formal solution.",
+      "motivation": "Conjecture 1 asks for a uniform sufficient spectral criterion for symmetric absolute positive partial transpose in arbitrary local dimension. Such a criterion controls entanglement tests under symmetry-preserving unitary evolution.",
+      "statement": "Let $N\\ge 2$ and $d\\ge 2$, and set\n\n$$\nD=\\binom{N+d-1}{d-1},\n\\qquad\np_{\\min}=\\frac{1}{1+2\\left[D\\binom{N}{\\lfloor N/2\\rfloor}\\right]^{-1}}.\n$$\n\nFor every $p\\in[p_{\\min},1]$, every symmetric $N$-qudit state $\\rho$ with $D$ nonzero eigenvalues given by the following list, counted with multiplicity, is symmetric absolutely PPT (SAPPT).\n\n$$\n\\left(1-\\frac{(D-1)p}{D},\\ \\underbrace{\\frac{p}{D},\\ldots,\\frac{p}{D}}_{D-1}\\right).\n$$",
+      "title": "Louvet–Serrano-Ensástiga–Bastin–Martin Conjecture 1 on symmetric absolutely PPT spectra"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化精确阈值、全空间谱重数以及所有酉变换和粒子二划分下的半正定性。登记的 TrureTuring 定理针对完整充分方向。",
+      "credit": "Jonathan Louvet、Eduardo Serrano-Ensástiga、Thierry Bastin 和 John Martin 在 arXiv:2411.16461v2 第 II 节第 3 页提出猜想 1，并在定理 1 证明量子比特情形的充要条件。形式化解答归于固定的 TrureTuring 声明。",
+      "motivation": "猜想 1 寻求对任意局部维数的对称量子态均适用的绝对正偏转置充分谱判据，用以刻画保持对称性的酉变换后各粒子二划分的正偏转置性质。",
+      "statement": "设 $N\\ge 2$、$d\\ge 2$，令\n\n$$\nD=\\binom{N+d-1}{d-1},\n\\qquad\np_{\\min}=\\frac{1}{1+2\\left[D\\binom{N}{\\lfloor N/2\\rfloor}\\right]^{-1}}.\n$$\n\n对任意 $p\\in[p_{\\min},1]$，若对称 $N$ 多能级量子态 $\\rho$ 的 $D$ 个非零特征值（按重数计）如下，则该态为对称绝对正偏转置态（SAPPT）。\n\n$$\n\\left(1-\\frac{(D-1)p}{D},\\ \\underbrace{\\frac{p}{D},\\ldots,\\frac{p}{D}}_{D-1}\\right).\n$$",
+      "title": "Louvet、Serrano-Ensástiga、Bastin 与 Martin 猜想 1：对称绝对正偏转置态的谱"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-011336-95E0-LouvetSymmetricAbsolutelyPPT",
+  "review_scope": {
+    "boundary_cases": "Both parameter endpoints are admitted. Coinciding eigenvalues at p=1 preserve multiplicities. Empty and full site subsets yield positive matrices by positivity and transposition.",
+    "correspondence": {
+      "conclusion": "The final predicate requires every symmetry-preserving unitary conjugate to have a positive semidefinite partial transpose across every site bipartition.",
+      "correspondence": "The multiplicities sum to d^N, the nonzero roots sum to one, natural division implements the floor, and the unitary and site predicates preserve the quantifiers of the source statement.",
+      "definitions": "The ambient product basis is indexed by Fin N → Fin d. Permutation-invariant columns, unitary preservation, sitewise transposition and full-space positive semidefiniteness represent the definitions on pages 1–2 and 6.",
+      "hypotheses": "The target imposes N,d at least two, real p in the closed interval, positive semidefiniteness, symmetric support and the characteristic polynomial with the complete eigenvalue multiset.",
+      "reviewer": "site-review-68G75orb1LqHlPRjdTUJ30PobfPWMMb98w2iHBjjfZY",
+      "scope": "The scope is the sufficient implication of Conjecture 1. The additional sharpness and exact minimum eigenvalue questions are independently recorded in the problem archive. The qubit equivalence belongs to the paper authors.",
+      "source_statement": "Conjecture 1, Section II, PDF and printed page 3, specifies a sufficient condition for symmetric N-qudit states, prescribing D, the spectrum and pmin. Sections I and Appendix A supply the conventions."
+    },
+    "dependencies": "The frozen target imports Mathlib alone and expresses the required finite matrix operations and arithmetic directly. The separate Solution file invokes the registered TrureTuring theorem with its pinned commit under repository CI.",
+    "domains": "N and d are natural numbers at least two, p is real, and ρ is a complex finite matrix on the full N-site product basis.",
+    "nonvacuity": "For each allowed N,d and p an example is the mixture of the normalized symmetric projector with a symmetric pure state, realizing the specified eigenvalues.",
+    "preparer": "site-publication-84ffc266c4c61ed9b3de133901785efc18b095f2",
+    "reviewer": "site-review-68G75orb1LqHlPRjdTUJ30PobfPWMMb98w2iHBjjfZY",
+    "source_sha256": "9a3d62a87d718f3c9e475acc59b579c84f747979c4ca83df08e60139b26c1021",
+    "target_digest": "65d3ac86df0e34fdb3ce0b039aa9512f7258b3ee82757229f1c9e95307e9e08e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonathan Louvet",
+      "Eduardo Serrano-Ensástiga",
+      "Thierry Bastin",
+      "John Martin"
+    ],
+    "locator": "Section II, Conjecture 1, page 3 (printed and PDF), in the right column after Theorem 1.",
+    "path": "README.md",
+    "prior_credit": "Theorem 1 of the paper proves the if-and-only-if criterion for qubits. Conjecture 1 states the sufficient direction for qudits. The fixed TrureTuring declaration LouvetSymmetricAbsolutelyPPT.result proves this direction for every N ≥ 2 and d ≥ 2.",
+    "revision": "84ffc266c4c61ed9b3de133901785efc18b095f2",
+    "sha256": "9a3d62a87d718f3c9e475acc59b579c84f747979c4ca83df08e60139b26c1021"
+  },
+  "source_digest": "9a3d62a87d718f3c9e475acc59b579c84f747979c4ca83df08e60139b26c1021",
+  "sources": {
+    "README.md": {
+      "sha256": "9a3d62a87d718f3c9e475acc59b579c84f747979c4ca83df08e60139b26c1021"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix ComplexOrder\n\n/- Definitions adapted from TrureTuring (Apache-2.0),\n   D5/S3/Quantum/Entanglement/AbsoluteSeparability/LouvetSymmetricAbsolutelyPPT.lean\n   and its two symmetric PPT modules at 127a4c4469f9961df7d842b65d95551a569210a7. -/\n\n/-- A vector invariant under all permutations of tensor sites. -/\ndef LouvetSAPPT.IsSymmetricVector {N d : ℕ} (v : (Fin N → Fin d) → ℂ) : Prop :=\n  ∀ σ : Equiv.Perm (Fin N), ∀ x, v (x ∘ σ) = v x\n\n/-- A matrix whose columns lie in the symmetric subspace. -/\ndef LouvetSAPPT.IsSymmetricOperator {N d : ℕ}\n    (ρ : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ) : Prop :=\n  ∀ y, LouvetSAPPT.IsSymmetricVector (fun x => ρ x y)\n\n/-- A unitary preserving the symmetric subspace. -/\ndef LouvetSAPPT.IsSymmetricUnitary {N d : ℕ}\n    (U : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ) : Prop :=\n  U ∈ Matrix.unitaryGroup (Fin N → Fin d) ℂ ∧\n    ∀ v, LouvetSAPPT.IsSymmetricVector v → LouvetSAPPT.IsSymmetricVector (U *ᵥ v)\n\n/-- Partial transpose on the tensor sites in S. -/\ndef LouvetSAPPT.partialTransposeOn {N d : ℕ} (S : Finset (Fin N))\n    (ρ : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ) :\n    Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ :=\n  fun x y => ρ (S.piecewise y x) (S.piecewise x y)\n\n/-- Positive partial transpose across every bipartition. -/\ndef LouvetSAPPT.IsFullyPPT {N d : ℕ}\n    (ρ : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ) : Prop :=\n  ∀ S : Finset (Fin N), (LouvetSAPPT.partialTransposeOn S ρ).PosSemidef\n\n/-- Positive partial transpose across every bipartition after each symmetry-preserving unitary. -/\ndef LouvetSAPPT.IsSAPPT {N d : ℕ}\n    (ρ : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ) : Prop :=\n  ∀ U, LouvetSAPPT.IsSymmetricUnitary U → LouvetSAPPT.IsFullyPPT (U * ρ * Uᴴ)\n\n/-- The dimension of the symmetric subspace of N qudits of local dimension d. -/\ndef LouvetSAPPT.D (N d : ℕ) : ℕ := (N + d - 1).choose (d - 1)\n\n/-- The threshold in Conjecture 1. -/\nnoncomputable def LouvetSAPPT.pmin (N d : ℕ) : ℝ :=\n  1 / (1 + 2 * ((LouvetSAPPT.D N d : ℝ) * (N.choose (N / 2) : ℝ))⁻¹)\n\n/-- Conjecture 1 of arXiv:2411.16461v2. The polynomial records the full spectrum. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N d : ℕ, 2 ≤ N → 2 ≤ d → ∀ p : ℝ, LouvetSAPPT.pmin N d ≤ p → p ≤ 1 →\n    ∀ ρ : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ,\n      ρ.PosSemidef → LouvetSAPPT.IsSymmetricOperator ρ →\n      ρ.charpoly =\n        (Polynomial.X - Polynomial.C (((1 - ((LouvetSAPPT.D N d : ℝ) - 1) * p /\n          LouvetSAPPT.D N d) : ℝ) : ℂ)) *\n          (Polynomial.X - Polynomial.C (((p / LouvetSAPPT.D N d) : ℝ) : ℂ)) ^\n            (LouvetSAPPT.D N d - 1) *\n          Polynomial.X ^ (d ^ N - LouvetSAPPT.D N d) →\n      LouvetSAPPT.IsSAPPT ρ\n",
+    "state": "preparing",
+    "target_digest": "65d3ac86df0e34fdb3ce0b039aa9512f7258b3ee82757229f1c9e95307e9e08e"
+  },
+  "target_id": "proposition"
+}
